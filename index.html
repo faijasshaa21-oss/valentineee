@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #0c0c0ce0, #a44b32);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+    }
+
+   .card {
+     position:static;
+     padding: 60px 80px;
+     border-radius: 30px;
+     background: #38383980;
+     color: #fff;
+     text-align: center;
+     box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05),
+        0 20px 80px rgba(255, 0, 100, 0.25),
+        0 40px 120px rgba(0, 0, 0, 0.8);
+    }
+
+
+
+
+    h1 {
+        color: #ffd2a5;
+        font-size: 36px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 12px 30px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #5a2315;
+        color: white;
+    }
+
+    #noBtn {
+       background: #5a2315;
+        color: white;
+        position: relative;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 30px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-100px);
+            opacity: 0;
+        }
+    }
+    .love-gallery {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .love-gallery img {
+        width: 150px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        animation: popIn 1s ease forwards;
+        opacity: 0;
+    }
+
+    .love-gallery img:nth-child(1) { animation-delay: 0.4s; }
+    .love-gallery img:nth-child(2) { animation-delay: 0.8s; }
+    .love-gallery img:nth-child(3) { animation-delay: 0.12s; }
+    .love-gallery img:nth-child(4) { animation-delay: 1.16s; }
+
+    @keyframes popIn {
+        from {
+            transform: scale(0.3) rotate(-10deg);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>WILL YOU BE MY VALENTINE..!💖</h1>
+    <button id="yesBtn">YESSS..!😍</button>
+    <button id="noBtn">NO🥺</button>
+</div>
+
+<script>
+    const noTexts = [
+        "Think again😲",
+        "again and again😧..!",
+        "onnooode...!",
+        "Last aaaytt🥲!",
+        "nthaaaaadu😩",
+        "onn YES prnjokkk🫣"
+    ];
+    let noCount = 0;
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const card = document.getElementById("card");
+
+    noBtn.addEventListener("click", () => {
+        noBtn.innerText = noTexts[noCount % noTexts.length];
+        noCount++;
+
+        // Move button randomly
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        card.innerHTML = `
+            <h1>YAYYY..!💖</h1>
+            <p>Nkryaallo Nee Cheyym nn lladh Naaajye😍 !</p>
+            <p>Happy Valentine's Day Manyeee💕</p>
+
+            <div class="love-gallery">
+                <img src="https://image2url.com/r2/default/images/1771002823236-defc7cb0-4f3a-4fd2-ad54-c2577e0ead21.jpeg">
+                <img src="https://image2url.com/r2/default/images/1771002876861-73b80243-32bb-4301-ad1e-9e9fb63f031c.jpeg">
+                <img src="https://image2url.com/r2/default/images/1771002907484-b4a05ec2-9813-45ab-b3fa-cb020487801c.jpeg">
+                <img src="https://image2url.com/r2/default/images/1771002943590-217374f7-7577-4ff3-87b3-ba0a7545c1ff.jpeg">
+            </div>    
+
+        `;
+
+
+        // Create floating hearts
+        setInterval(createHeart, 300);
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+</script>
+
+</body>
+</html>
